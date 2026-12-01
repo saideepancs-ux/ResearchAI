@@ -1,0 +1,57 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Research AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header>
+        <div>
+            <h1>Research<span>AI.</span></h1>
+            <p>Intelligent Research Paper Discovery</p>
+        </div>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+
+    <section class="welcome">
+        <h2>Discover Research Papers</h2>
+        <p>Find relevant research papers based on your interests.</p>
+
+        <form method="POST" action="/dashboard">
+            <input type="text" name="interest"
+                   placeholder="Enter your research interest..."
+                   required>
+            <button type="submit">Find Papers</button>
+        </form>
+    </section>
+
+    {% if results is not none %}
+    <section class="results">
+        <h2>Recommended Research Papers</h2>
+
+        {% if not results.empty %}
+            {% for paper in results.itertuples() %}
+            <div class="paper-card">
+                <h3>{{ paper.title }}</h3>
+                <span>{{ paper.category }}</span>
+                <p>{{ paper.abstract }}</p>
+                <small>Match Score: {{ "%.2f"|format(paper.score * 100) }}%</small>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No matching papers found. Try another topic.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <footer>
+        AI-Based Research Paper Recommendation System
+    </footer>
+
+</div>
+
+</body>
+</html>
